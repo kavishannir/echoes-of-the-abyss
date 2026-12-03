@@ -1,0 +1,16 @@
+node_modules/
+.env
+*.db
+*.sqlite
+*.sqlite3
+data/
+logs/
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Original video downloads. The game uses the copies in public/video.
+/Create a cinematic*.mp4
+/ECHOES OF THE ABYSS*.mp4

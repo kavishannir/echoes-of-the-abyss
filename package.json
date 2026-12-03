@@ -1,0 +1,33 @@
+{
+  "name": "echoes-of-the-abyss",
+  "version": "0.1.0",
+  "description": "ECHOES OF THE ABYSS: THE LOST CIVILIZATION — a 2D underwater adventure for CIS045-3 Distributed Service Architectures.",
+  "type": "module",
+  "main": "src/server/server.js",
+  "scripts": {
+    "start": "node src/server/server.js",
+    "dev": "nodemon src/server/server.js",
+    "test": "node --test --test-concurrency=1 tests/database.test.js tests/auth.test.js tests/challengeApis.test.js tests/engine.test.js tests/gameProgress.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "nodemonConfig": {
+    "watch": [
+      "src/server",
+      ".env"
+    ]
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^16.6.1",
+    "express": "^4.21.2",
+    "express-rate-limit": "^8.7.4",
+    "express-session": "^1.19.0",
+    "helmet": "^8.1.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  }
+}
