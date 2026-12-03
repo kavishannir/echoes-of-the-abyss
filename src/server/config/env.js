@@ -15,7 +15,6 @@ export const env = {
   sessionSecret: process.env.SESSION_SECRET || "",
   isProduction: nodeEnv === "production",
   databasePath: path.resolve(rootDir, process.env.DATABASE_PATH || "data/game.sqlite"),
-  heartApiUrl: process.env.HEART_API_URL || "http://marcconrad.com/uob/heart/api.php",
   fishApiUrl: process.env.FISH_API_URL || "http://marcconrad.com/uob/fish/api.php",
   externalApiTimeoutMs: Number.parseInt(process.env.EXTERNAL_API_TIMEOUT_MS, 10) || 8000,
   externalApiRetries: Number.parseInt(process.env.EXTERNAL_API_RETRIES, 10) || 2,

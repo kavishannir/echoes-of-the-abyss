@@ -137,7 +137,6 @@ export function startMissionDive(userId, missionId, session) {
 
   session.diveActive = true;
   session.diveMissionId = missionId;
-  session.heartSolvedAt = null;
   session.fishSolvedAt = null;
 
   return {

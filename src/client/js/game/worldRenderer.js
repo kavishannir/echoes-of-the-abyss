@@ -351,9 +351,6 @@ function drawExpedition(ctx, world, camera) {
       ctx.arc(item.x + item.w / 2, item.y + 36, 16, 0, Math.PI * 2);
       ctx.fill();
     }
-    if (item.kind === "heart-lock") {
-      drawLock(ctx, item, world.time);
-    }
     if (item.kind === "tablet") {
       drawTablet(ctx, item, world.time);
     }

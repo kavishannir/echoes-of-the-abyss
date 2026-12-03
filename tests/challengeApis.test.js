@@ -98,29 +98,16 @@ function jsonResponse(body, status = 200) {
   });
 }
 
-function mockExternalApis({ heartFails = 0, fishFails = 0 } = {}) {
-  let heartAttempts = 0;
+function mockExternalApis({ fishFails = 0 } = {}) {
   let fishAttempts = 0;
 
   globalThis.fetch = async (url, options) => {
     const href = String(url);
 
-    if (href.includes("uob/heart")) {
-      heartAttempts += 1;
-      if (heartAttempts <= heartFails) {
-        throw Object.assign(new Error("network down"), { name: "AbortError" });
-      }
-      return jsonResponse({
-        question: "https://www.sanfoh.com/uob/heart/data/test.png",
-        solution: 6,
-        carrots: 5,
-      });
-    }
-
     if (href.includes("uob/fish")) {
       fishAttempts += 1;
       if (fishAttempts <= fishFails) {
-        return jsonResponse({ error: "busy" }, 503);
+        throw Object.assign(new Error("network down"), { name: "AbortError" });
       }
       return jsonResponse({
         question: "https://www.sanfoh.com/uob/fish/data/test.png",
@@ -133,7 +120,6 @@ function mockExternalApis({ heartFails = 0, fishFails = 0 } = {}) {
   };
 
   return {
-    getHeartAttempts: () => heartAttempts,
     getFishAttempts: () => fishAttempts,
   };
 }
@@ -142,60 +128,35 @@ test.afterEach(() => {
   globalThis.fetch = originalFetch;
 });
 
-test("heart and fish challenges hide answers and check them on the server", async () => {
+test("fish challenges hide answers and check them on the server", async () => {
   mockExternalApis();
   const server = await startTestServer();
 
   try {
-    const guest = await request(server.baseUrl, "/api/heart/challenge");
+    const guest = await request(server.baseUrl, "/api/fish/challenge");
     assert.equal(guest.status, 401);
 
     const session = await registerPlayer(server.baseUrl);
-    const heart = await request(server.baseUrl, "/api/heart/challenge", {
+    const fish = await request(server.baseUrl, "/api/fish/challenge", {
       cookies: session.cookies,
     });
 
-    assert.equal(heart.status, 200);
-    assert.equal(heart.payload.source, "heart");
-    assert.equal(heart.payload.imageUrl, "https://www.sanfoh.com/uob/heart/data/test.png");
-    assert.equal(heart.payload.solution, undefined);
-    assert.equal(heart.payload.expectedAnswer, undefined);
-    assert.equal(heart.payload.carrots, undefined);
-
-    const wrongHeart = await request(server.baseUrl, "/api/heart/submit", {
-      method: "POST",
-      cookies: heart.cookies,
-      csrfToken: session.csrfToken,
-      body: { answer: 1 },
-    });
-    assert.equal(wrongHeart.status, 200);
-    assert.equal(wrongHeart.payload.correct, false);
-    assert.equal(wrongHeart.payload.expectedAnswer, undefined);
-
-    const rightHeart = await request(server.baseUrl, "/api/heart/submit", {
-      method: "POST",
-      cookies: heart.cookies,
-      csrfToken: session.csrfToken,
-      body: { answer: 6 },
-    });
-    assert.equal(rightHeart.status, 200);
-    assert.equal(rightHeart.payload.correct, true);
-
-    const fish = await request(server.baseUrl, "/api/fish/challenge", {
-      cookies: rightHeart.cookies,
-    });
     assert.equal(fish.status, 200);
     assert.equal(fish.payload.source, "fish");
+    assert.equal(fish.payload.imageUrl, "https://www.sanfoh.com/uob/fish/data/test.png");
     assert.equal(fish.payload.fish, undefined);
+    assert.equal(fish.payload.expectedAnswer, undefined);
     assert.equal(fish.payload.chest, undefined);
 
-    const usingHeartFieldWouldFail = await request(server.baseUrl, "/api/fish/submit", {
+    const wrongFish = await request(server.baseUrl, "/api/fish/submit", {
       method: "POST",
       cookies: fish.cookies,
       csrfToken: session.csrfToken,
       body: { answer: 4 },
     });
-    assert.equal(usingHeartFieldWouldFail.payload.correct, false);
+    assert.equal(wrongFish.status, 200);
+    assert.equal(wrongFish.payload.correct, false);
+    assert.equal(wrongFish.payload.expectedAnswer, undefined);
 
     const rightFish = await request(server.baseUrl, "/api/fish/submit", {
       method: "POST",
@@ -203,6 +164,7 @@ test("heart and fish challenges hide answers and check them on the server", asyn
       csrfToken: session.csrfToken,
       body: { answer: 9 },
     });
+    assert.equal(rightFish.status, 200);
     assert.equal(rightFish.payload.correct, true);
   } finally {
     await server.close();
@@ -210,18 +172,18 @@ test("heart and fish challenges hide answers and check them on the server", asyn
 });
 
 test("external API calls retry after a timeout then succeed", async () => {
-  const tracker = mockExternalApis({ heartFails: 1 });
+  const tracker = mockExternalApis({ fishFails: 1 });
   const server = await startTestServer();
 
   try {
     const session = await registerPlayer(server.baseUrl);
-    const heart = await request(server.baseUrl, "/api/heart/challenge", {
+    const fish = await request(server.baseUrl, "/api/fish/challenge", {
       cookies: session.cookies,
     });
 
-    assert.equal(heart.status, 200);
-    assert.equal(heart.payload.source, "heart");
-    assert.ok(tracker.getHeartAttempts() >= 2);
+    assert.equal(fish.status, 200);
+    assert.equal(fish.payload.source, "fish");
+    assert.ok(tracker.getFishAttempts() >= 2);
   } finally {
     await server.close();
   }

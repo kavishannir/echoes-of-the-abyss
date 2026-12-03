@@ -8,7 +8,6 @@ import authRoutes from "./routes/authRoutes.js";
 import fishRoutes from "./routes/fishRoutes.js";
 import gameRoutes from "./routes/gameRoutes.js";
 import healthRoutes from "./routes/healthRoutes.js";
-import heartRoutes from "./routes/heartRoutes.js";
 import { HttpError } from "./utils/httpErrors.js";
 
 export function createApp() {
@@ -41,7 +40,6 @@ export function createApp() {
 
   app.use("/health", healthRoutes);
   app.use("/api/auth", authRoutes);
-  app.use("/api/heart", heartRoutes);
   app.use("/api/fish", fishRoutes);
   app.use("/api/game", gameRoutes);
   app.use("/assets", express.static(paths.publicDir));
