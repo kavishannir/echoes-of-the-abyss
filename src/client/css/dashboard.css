@@ -1,0 +1,190 @@
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.player-chip {
+  margin: 0;
+  color: var(--cyan);
+}
+
+.dashboard {
+  position: relative;
+  z-index: 1;
+  padding: 1rem 6vw 4rem;
+}
+
+.ocean-backdrop {
+  overflow: hidden;
+  background: #01040c;
+}
+
+.dashboard-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+.dashboard-scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(1, 6, 14, 0.38), rgba(1, 6, 14, 0.18) 46%, rgba(1, 6, 14, 0.5));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-video {
+    display: none;
+  }
+
+  .ocean-backdrop {
+    background:
+      linear-gradient(180deg, rgba(1, 6, 14, 0.72), rgba(1, 6, 14, 0.58)),
+      url("/assets/video/echoes-poster.jpg") center / cover no-repeat;
+  }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1rem;
+  margin: 0 0 2rem;
+}
+
+.stat-card {
+  padding: 1.1rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(103, 232, 249, 0.18);
+  background:
+    linear-gradient(180deg, rgba(8, 47, 73, 0.55), rgba(2, 16, 32, 0.78));
+  box-shadow: 0 10px 28px rgba(1, 6, 14, 0.28);
+}
+
+.stat-card h2 {
+  margin: 0;
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.stat-card p {
+  margin: 0.4rem 0 0;
+  font-size: 1.6rem;
+  color: var(--foam);
+}
+
+.brand-mark {
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.mission-board {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.8rem;
+  margin: 1rem 0;
+}
+
+.mission-card {
+  padding: 0.9rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(103, 232, 249, 0.16);
+  background: rgba(1, 10, 22, 0.55);
+}
+
+.mission-card h3 {
+  margin: 0 0 0.35rem;
+  color: var(--gold);
+  font-size: 1rem;
+}
+
+.mission-card p,
+.record-list {
+  color: var(--text);
+}
+
+.mission-state {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  color: var(--cyan);
+}
+
+.mission-card .btn {
+  width: auto;
+  min-height: 2.4rem;
+  margin-top: 0.4rem;
+}
+
+.record-list {
+  margin: 0 0 1rem;
+  padding-left: 1.1rem;
+}
+
+.challenge-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 560px);
+  gap: 1.2rem;
+  margin-top: 1.4rem;
+}
+
+.challenge-panel {
+  margin: 0;
+}
+
+.challenge-status {
+  min-height: 3.2em;
+}
+
+.challenge-status[data-state="ok"] {
+  color: var(--cyan);
+}
+
+.challenge-status[data-state="bad"] {
+  color: var(--danger);
+}
+
+.challenge-image {
+  display: block;
+  width: 100%;
+  max-height: 280px;
+  object-fit: contain;
+  margin: 0 0 1rem;
+  border-radius: 0.9rem;
+  background: rgba(1, 8, 18, 0.7);
+}
+
+.challenge-image[hidden] {
+  display: none;
+}
+
+.challenge-form label {
+  display: grid;
+  gap: 0.4rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.challenge-form input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border-radius: 0.7rem;
+  border: 1px solid rgba(103, 232, 249, 0.22);
+  background: rgba(1, 10, 22, 0.72);
+  color: var(--foam);
+  font: inherit;
+}
+
+.challenge-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  margin-top: 0.9rem;
+}

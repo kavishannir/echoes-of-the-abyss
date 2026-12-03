@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explorer Dashboard — Echoes of the Abyss</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body>
+    <div class="ocean-backdrop" aria-hidden="true">
+      <video
+        class="dashboard-video"
+        autoplay
+        muted
+        loop
+        playsinline
+        poster="/assets/video/echoes-poster.jpg"
+      >
+        <source src="/assets/video/dashboard-cinematic.mp4" type="video/mp4" />
+      </video>
+      <div class="dashboard-scrim"></div>
+      <div class="light-rays"></div>
+    </div>
+
+    <header class="site-header">
+      <a class="brand-mark" href="/">Echoes of the Abyss</a>
+      <div class="header-actions">
+        <p id="player-chip" class="player-chip">Loading identity...</p>
+        <button id="logout-button" class="btn btn-ghost" type="button">Logout</button>
+      </div>
+    </header>
+
+    <main class="dashboard">
+      <section class="story-panel">
+        <p class="eyebrow">Virtual identity</p>
+        <h1 id="welcome-title">Welcome back</h1>
+        <p>
+          Your explorer identity is stored on the server. Lives, oxygen, score
+          and mission progress will follow this account across sessions.
+        </p>
+      </section>
+
+      <section class="stats-grid" aria-label="Player statistics">
+        <article class="stat-card"><h2>Level</h2><p id="stat-level">-</p></article>
+        <article class="stat-card"><h2>Score</h2><p id="stat-score">-</p></article>
+        <article class="stat-card"><h2>Lives</h2><p id="stat-lives">-</p></article>
+        <article class="stat-card"><h2>Oxygen</h2><p id="stat-oxygen">-</p></article>
+        <article class="stat-card"><h2>Fragments</h2><p id="stat-fragments">-</p></article>
+        <article class="stat-card"><h2>Mission</h2><p id="stat-mission">-</p></article>
+      </section>
+
+      <section class="story-panel">
+        <h2>Expedition</h2>
+        <p id="mission-status">Loading missions...</p>
+        <div id="mission-board" class="mission-board"></div>
+        <a class="btn btn-ghost" href="/">Return to surface</a>
+      </section>
+
+      <section class="story-panel">
+        <h2>Journal</h2>
+        <ul id="journal-list" class="record-list"></ul>
+        <h2>Achievements</h2>
+        <ul id="achievement-list" class="record-list"></ul>
+      </section>
+    </main>
+
+    <script type="module" src="/js/ui/dashboard.js"></script>
+  </body>
+</html>

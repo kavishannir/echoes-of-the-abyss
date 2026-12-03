@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dive — Echoes of the Abyss</title>
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/dashboard.css" />
+    <link rel="stylesheet" href="/css/game.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body class="dive-page">
+    <canvas id="game-canvas" aria-label="Underwater dive"></canvas>
+
+    <div class="hud-vignette" aria-hidden="true"></div>
+
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <p class="hud-kicker">Mission 1</p>
+        <p class="hud-mission" id="hud-mission">The Forgotten Entrance</p>
+      </div>
+      <div class="hud-meters">
+        <div class="hud-meter">
+          <span>Oxygen</span>
+          <div class="hud-track"><i id="hud-oxygen-fill"></i></div>
+          <strong id="hud-oxygen">100</strong>
+        </div>
+        <div class="hud-chip hud-lives" id="hud-lives" aria-label="Lives">♥ ♥ ♥</div>
+        <div class="hud-chip">Score <strong id="hud-score">0</strong></div>
+        <div class="hud-chip hud-gems">Fragments <strong id="hud-fragments">0 / 5</strong></div>
+      </div>
+      <button id="pause-button" class="btn btn-ghost" type="button">Pause</button>
+    </header>
+
+    <p class="hud-objective" id="hud-objective">Swim east. Find the forgotten entrance.</p>
+    <p class="hud-prompt" id="hud-prompt" hidden></p>
+    <p class="hud-toast" id="hud-toast" hidden></p>
+
+    <p class="hud-help">WASD or arrows to swim · E to inspect · Esc to pause</p>
+
+    <div class="touch-pad" aria-hidden="true">
+      <button type="button" data-dir="up">↑</button>
+      <button type="button" data-dir="left">←</button>
+      <button type="button" data-dir="down">↓</button>
+      <button type="button" data-dir="right">→</button>
+      <button type="button" id="touch-interact">E</button>
+    </div>
+
+    <section id="pause-overlay" class="dive-overlay" hidden>
+      <article class="story-panel">
+        <h2>Dive paused</h2>
+        <p>The current holds. Oxygen will not drain while paused.</p>
+        <div class="challenge-actions">
+          <button id="resume-button" class="btn" type="button">Continue swimming</button>
+          <button id="surface-button" class="btn btn-ghost" type="button">Return to dashboard</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="confirm-overlay" class="dive-overlay" hidden>
+      <article class="story-panel">
+        <h2>Leave this dive?</h2>
+        <p>Unsaved exploration in this swim will be lost. Account progress already stored on the server stays saved.</p>
+        <div class="challenge-actions">
+          <button id="confirm-stay" class="btn" type="button">Keep diving</button>
+          <button id="confirm-leave" class="btn btn-ghost" type="button">Return to dashboard</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="tablet-overlay" class="dive-overlay" hidden>
+      <article class="story-panel">
+        <p class="eyebrow">Discovery</p>
+        <h2>Stone tablet</h2>
+        <p id="tablet-message"></p>
+        <button id="tablet-close" class="btn" type="button">Continue</button>
+      </article>
+    </section>
+
+    <section id="complete-overlay" class="dive-overlay" hidden>
+      <article class="story-panel">
+        <p class="eyebrow" id="complete-kicker">Mission complete</p>
+        <h2 id="complete-title">Fragment recovered</h2>
+        <p id="complete-copy">The server saved this fragment to your explorer identity.</p>
+        <div class="challenge-actions">
+          <button id="complete-explore" class="btn" type="button">Continue swimming</button>
+          <button id="complete-dashboard" class="btn btn-ghost" type="button">Return to dashboard</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="choice-overlay" class="dive-overlay" hidden>
+      <article class="story-panel">
+        <p class="eyebrow">The ocean remembers</p>
+        <h2>A ray is caught in the old net</h2>
+        <p>Freeing it does not give a fragment now. It can open a shorter current in the sunken core.</p>
+        <div class="challenge-actions">
+          <button id="rescue-ray" class="btn" type="button">Rescue the ray</button>
+          <button id="leave-ray" class="btn btn-ghost" type="button">Leave it</button>
+        </div>
+      </article>
+    </section>
+
+    <section id="gameover-overlay" class="dive-overlay" hidden>
+      <article class="story-panel">
+        <p class="eyebrow">Game over</p>
+        <h2>The abyss keeps this dive</h2>
+        <p>Oxygen and lives are gone. Your saved fragments stay on the account. The next dive restores three lives.</p>
+        <button id="gameover-dashboard" class="btn" type="button">Return to dashboard</button>
+      </article>
+    </section>
+
+    <section id="scan-overlay" class="dive-overlay" hidden>
+      <article class="story-panel challenge-panel" id="fish-challenge">
+        <p class="eyebrow">Fish API</p>
+        <h2>Creature scan</h2>
+        <p class="challenge-status">Count the fish. Chests are not fish.</p>
+        <img class="challenge-image" alt="Fish scan puzzle" hidden />
+        <form class="challenge-form">
+          <label>
+            Fish count
+            <input name="answer" type="number" min="0" max="99" required />
+          </label>
+          <div class="challenge-actions">
+            <button class="btn btn-ghost" type="button" data-action="load">New scan</button>
+            <button class="btn" type="submit">Submit reading</button>
+            <button id="scan-close" class="btn btn-ghost" type="button">Back to swim</button>
+          </div>
+        </form>
+      </article>
+    </section>
+
+    <script type="module" src="/js/ui/dive.js"></script>
+  </body>
+</html>

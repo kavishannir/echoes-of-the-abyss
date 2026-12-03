@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Echoes of the Abyss: The Lost Civilization</title>
+    <meta
+      name="description"
+      content="Dive into an underwater adventure to restore a lost civilization and recover five ancient energy fragments."
+    />
+    <link rel="stylesheet" href="/css/main.css" />
+    <link rel="stylesheet" href="/css/responsive.css" />
+  </head>
+  <body class="landing-page">
+    <div class="ocean-backdrop" aria-hidden="true">
+      <div class="light-rays"></div>
+      <div id="bubble-field" class="bubble-field"></div>
+    </div>
+
+    <header class="site-header">
+      <p class="brand-mark">CIS045-3</p>
+      <div class="header-actions">
+        <p id="player-chip" class="player-chip" hidden></p>
+        <p id="system-status" class="system-status" data-state="checking">
+          Systems: checking
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero" aria-labelledby="game-title">
+        <video
+          id="cinematic"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          poster="/assets/video/echoes-poster.jpg"
+        >
+          <source src="/assets/video/echoes-cinematic.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-scrim"></div>
+        <div class="hero-content">
+          <p class="eyebrow">The ocean remembers</p>
+          <h1 id="game-title">
+            <span class="title-echo">Echoes of the Abyss</span>
+            <span class="title-lost">The Lost Civilization</span>
+          </h1>
+          <p class="hero-lead">
+            Dive the sunken temples, follow the glowing reactor, and recover
+            five energy fragments before the last signal fades.
+          </p>
+          <div class="hero-actions">
+            <button class="btn btn-primary" type="button" id="start-adventure">
+              Start Adventure
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="story" class="story-depths" aria-labelledby="story-heading">
+        <article class="story-panel">
+          <h2 id="story-heading">The signal from below</h2>
+          <p>
+            Thousands of years ago, an advanced civilization survived in the deep
+            by binding its cities to an energy network. One day the network
+            collapsed, the cities went dark, and history sank with them.
+          </p>
+          <p>
+            You are an explorer who has traced a mysterious signal to these
+            ruins. Stone temples, coral, and a whale-guarded path lead to a
+            glowing reactor. Restore it by completing five missions and
+            recovering every lost fragment.
+          </p>
+          <p class="story-note">
+            Sign up to create a saved explorer identity. The underwater missions
+            will use this same account in later stages.
+          </p>
+        </article>
+        <div class="story-scene" aria-hidden="true"></div>
+      </section>
+    </main>
+
+    <div
+      id="account-panel"
+      class="account-panel"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="panel-title"
+    >
+      <div class="account-panel-card">
+        <button class="panel-close" type="button" data-close-panel>
+          Close
+        </button>
+        <h2 id="panel-title">Player identity</h2>
+        <p id="panel-copy" class="panel-copy"></p>
+        <form id="account-form" class="account-form" novalidate>
+          <label>
+            <span id="identity-label">Username</span>
+            <input id="identity-input" name="username" type="text" autocomplete="username" required />
+          </label>
+          <label id="email-field" hidden>
+            <span>Email</span>
+            <input id="email-input" name="email" type="email" autocomplete="email" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="password-input" name="password" type="password" autocomplete="current-password" required />
+          </label>
+          <label id="confirm-field" hidden>
+            <span>Confirm password</span>
+            <input id="confirm-input" name="confirmPassword" type="password" autocomplete="new-password" />
+          </label>
+          <button class="btn btn-primary" type="submit" id="panel-submit">
+            Continue
+          </button>
+        </form>
+        <p id="panel-feedback" class="panel-feedback" role="status"></p>
+        <button class="panel-reset" type="button" id="reset-password-button" hidden>
+          Reset password
+        </button>
+        <button class="btn btn-ghost panel-switch" type="button" id="panel-switch">New user</button>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <p>Echoes of the Abyss — CIS045-3 Distributed Service Architectures</p>
+    </footer>
+
+    <script type="module" src="/js/core/app.js"></script>
+  </body>
+</html>
